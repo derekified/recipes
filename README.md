@@ -1,106 +1,116 @@
-# <center>[recipes]</center>
-
-If you're looking for the API setup, check out [SUPABASE_AND_API_DOCS.md](./SUPABASE_AND_API_DOCS.md).
+# [recipes]
 
 [![Vercel](https://img.shields.io/badge/deployed%20on-vercel-000?logo=vercel)](https://vercel.com/)
 [![License: WTFPL](https://img.shields.io/badge/license-WTFPL-green.svg)](LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/itsdoruk/recipes?label=last%20commit)](https://github.com/itsdoruk/recipes/commits/main)
-[![Stack](https://img.shields.io/badge/stack-Next.js%20%7C%20Supabase%20%7C%20Tailwind%20CSS%20%7C%20Spoonacular%20%7C%20LLaMA-blueviolet?logo=next.js)](https://nextjs.org/)
+[![Stack](https://img.shields.io/badge/stack-Next.js%20%7C%20Supabase%20%7C%20Tailwind%20CSS%20%7C%20Spoonacular-blueviolet?logo=next.js)](https://nextjs.org/)
 
-**Discover, share, and love recipes.**  
-A modern, community-driven recipe app built with Next.js, Supabase, and Vercel.
+`[recipes]` is a community recipe app for discovering dishes, sharing your own creations, saving favorites, and finding inspiration through AI-assisted suggestions and Spoonacular-powered recipe data.
 
----
+## What it does
 
-## ✨ Features
+- Browse community recipes, AI recipes, and Spoonacular results.
+- Search and filter recipes by cuisine, diet, and cooking time.
+- Create and edit recipes with ingredients, instructions, images, and nutrition data.
+- Star recipes, follow users, block users, report content, and manage account settings.
+- Build shopping lists and use recipe-adjacent tools like timers.
+- Moderate users, reports, warnings, and bans through admin screens.
+- Support direct recipe sharing and messaging between users.
 
-- **Explore & Search:**  
-  Browse thousands of recipes from your community, AI, and Spoonacular API.
-- **Share Your Creations:**  
-  Upload your own recipes with images, nutrition, and step-by-step instructions.
-- **AI-Powered Suggestions:**  
-  Get personalized recipe recommendations.
-- **Nutrition Transparency:**  
-  Every recipe displays calories, protein, fat, and carbs.
-- **Modern UI/UX:**  
-  Consistent, beautiful, and interactive design across all pages.
-- **Community:**  
-  Follow users, star recipes, and connect with food lovers worldwide.
-- **Admin Tools:**  
-  Manage users, moderate content, and keep the community safe.
+## Tech stack
 
----
+- [Next.js 14](https://nextjs.org/) with the Pages Router
+- [React 18](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Supabase](https://supabase.com/) for Postgres, Auth, Storage, and server-side operations
+- [Spoonacular API](https://spoonacular.com/food-api) for external recipe data
+- [Vercel](https://vercel.com/) for deployment
 
-## 🖥️ Tech Stack
+## Getting started
 
-- [Next.js](https://nextjs.org/) (App Router)
-- [Supabase](https://supabase.com/) (Postgres, Auth, Storage)
-- [Vercel](https://vercel.com/) (Deployment)
-- [Tailwind CSS](https://tailwindcss.com/) (Styling)
-- [Spoonacular API](https://spoonacular.com/food-api) (External recipes)
-- [Hack Club AI](https://ai.hackclub.com/) (AI recipe suggestions)
+### Prerequisites
 
----
+- Node.js 18 or newer
+- npm
+- A Supabase project
+- A Spoonacular API key if you want external recipe search and imports
 
-## 🚀 Getting Started
+### Installation
 
-1. **Clone the repo:**
-   ```bash
-   git clone https://github.com/your-username/your-recipe-app.git
-   cd your-recipe-app
-   ```
+```bash
+git clone https://github.com/itsdoruk/recipes.git
+cd recipes
+npm install
+```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+Create `.env.local` in the project root:
 
-3. **Set up environment variables:**
-   - Copy `.env.example` to `.env.local` and fill in your Supabase and API keys.
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+NEXT_PUBLIC_SPOONACULAR_API_KEY=your-spoonacular-api-key
 
-4. **Run locally:**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
+# Used by server-side admin scripts and protected API routes.
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
 
-5. **Deploy to Vercel:**  
-   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/your-username/your-recipe-app)
+# Optional. Used when the app needs to build absolute URLs.
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+```
 
----
+For database tables, storage buckets, Row Level Security notes, and API details, see [SUPABASE_AND_API_DOCS.md](./SUPABASE_AND_API_DOCS.md).
 
-## 🖌️ UI Consistency
+Start the development server:
 
-All buttons, inputs, and cards use a unified, modern style with:
-- Rounded corners
-- Pronounced hover effects (scale, shadow, color)
-- Accessible color palette (dark/light mode)
-- Responsive layouts
+```bash
+npm run dev
+```
 
----
+Open [http://localhost:3000](http://localhost:3000).
 
-## 🛡️ Data Integrity
+## Available scripts
 
-- All nutrition fields are required and validated.
-- Recipes from Spoonacular and AI are deduplicated and always display accurate nutrition.
-- User input is sanitized and validated on both client and server.
+```bash
+npm run dev                  # Start the local Next.js development server
+npm run build                # Create a production build
+npm run start                # Start the production server
+npm run lint                 # Run Next.js linting
+npm run fix-profiles-rls     # Apply profile RLS fixes
+npm run migrate-admin-users  # Run the admin-user migration script
+```
 
----
+Additional recipe data maintenance scripts live in [`scripts/`](./scripts).
 
-## 📝 Contributing
+## Project structure
 
-Contributions are welcome!  
-Please open an issue or pull request for features, bug fixes, or suggestions.
+```text
+src/
+  components/      Shared UI components and feature-specific widgets
+  contexts/        React context providers
+  hooks/           Reusable React hooks
+  lib/             Supabase clients, API helpers, recipe utilities, and integrations
+  middleware/      Route and permission middleware helpers
+  pages/           Next.js pages and API routes
+  styles/          Global styles
+  types/           Shared TypeScript types
+  utils/           Small utility helpers
+scripts/           Supabase and Spoonacular maintenance scripts
+public/            Static assets
+```
 
----
+## Supabase notes
 
-## 📄 License
+The app expects Supabase Auth, database tables for recipes/profiles/social features, and a `recipe-images` storage bucket. Admin and maintenance flows may require `SUPABASE_SERVICE_ROLE_KEY`; keep that key server-side only and never expose it in client code.
 
-[WTFPL](LICENSE)
+## Deployment
 
----
+The app is designed to run on Vercel:
 
-> Made with ❤️ by food lovers, for food lovers.
+1. Import the repository into Vercel.
+2. Add the same environment variables used locally.
+3. Configure Supabase Auth redirect URLs for your production domain.
+4. Deploy.
+
+## License
+
+This project is licensed under the [WTFPL](LICENSE).
