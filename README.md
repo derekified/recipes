@@ -2,7 +2,7 @@
 
 [![Vercel](https://img.shields.io/badge/deployed%20on-vercel-000?logo=vercel)](https://vercel.com/)
 [![License: WTFPL](https://img.shields.io/badge/license-WTFPL-green.svg)](LICENSE)
-[![Last Commit](https://img.shields.io/github/last-commit/itsdoruk/recipes?label=last%20commit)](https://github.com/itsdoruk/recipes/commits/main)
+[![Last Commit](https://img.shields.io/github/last-commit/derekified/recipes?label=last%20commit)](https://github.com/derekified/recipes/commits/main)
 [![Stack](https://img.shields.io/badge/stack-Next.js%20%7C%20Supabase%20%7C%20Tailwind%20CSS%20%7C%20Spoonacular-blueviolet?logo=next.js)](https://nextjs.org/)
 
 `[recipes]` is a community recipe app for discovering dishes, sharing your own creations, saving favorites, and finding inspiration through AI-assisted suggestions and Spoonacular-powered recipe data.
@@ -39,7 +39,7 @@
 ### Installation
 
 ```bash
-git clone https://github.com/itsdoruk/recipes.git
+git clone https://github.com/derekified/recipes.git
 cd recipes
 npm install
 ```
